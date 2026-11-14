@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep Legold's public pages as separate TanStack Start file routes with shared content components so navigation, pricing and service information remain consistent.

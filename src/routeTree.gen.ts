@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as InvestmentOpportunitiesRouteImport } from './routes/investment-opportunities'
+import { Route as PropertyDevelopmentRouteImport } from './routes/property-development'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InvestmentOpportunitiesRoute = InvestmentOpportunitiesRouteImport.update({
+  id: '/investment-opportunities',
+  path: '/investment-opportunities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropertyDevelopmentRoute = PropertyDevelopmentRouteImport.update({
+  id: '/property-development',
+  path: '/property-development',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/investment-opportunities': typeof InvestmentOpportunitiesRoute
+  '/property-development': typeof PropertyDevelopmentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/investment-opportunities': typeof InvestmentOpportunitiesRoute
+  '/property-development': typeof PropertyDevelopmentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/investment-opportunities': typeof InvestmentOpportunitiesRoute
+  '/property-development': typeof PropertyDevelopmentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/investment-opportunities' | '/property-development'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/investment-opportunities' | '/property-development'
+  id: '__root__' | '/' | '/investment-opportunities' | '/property-development'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  InvestmentOpportunitiesRoute: typeof InvestmentOpportunitiesRoute
+  PropertyDevelopmentRoute: typeof PropertyDevelopmentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/investment-opportunities': {
+      id: '/investment-opportunities'
+      path: '/investment-opportunities'
+      fullPath: '/investment-opportunities'
+      preLoaderRoute: typeof InvestmentOpportunitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/property-development': {
+      id: '/property-development'
+      path: '/property-development'
+      fullPath: '/property-development'
+      preLoaderRoute: typeof PropertyDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  InvestmentOpportunitiesRoute: InvestmentOpportunitiesRoute,
+  PropertyDevelopmentRoute: PropertyDevelopmentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
