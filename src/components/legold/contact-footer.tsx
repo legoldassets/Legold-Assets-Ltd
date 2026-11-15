@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { contactDetails, whatsappLink } from "@/lib/legold-content";
@@ -40,6 +40,7 @@ export function ContactFooter() {
           <div className="footer-column footer-contact-details">
             <h3>Contact</h3>
             <p><Phone aria-hidden="true" /> {contactDetails.phone}</p>
+            <a href={whatsappLink("Hello Legold Assets, please share your WhatsApp contact details.")} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" /> WhatsApp: message our team</a>
             <p><Mail aria-hidden="true" /> {contactDetails.email}</p>
             <p><MapPin aria-hidden="true" /> {contactDetails.address}</p>
           </div>

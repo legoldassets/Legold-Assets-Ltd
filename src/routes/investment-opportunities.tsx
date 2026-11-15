@@ -17,10 +17,8 @@ export const Route = createFileRoute("/investment-opportunities")({
       { property: "og:title", content: "Investment Opportunities | Legold Assets" },
       { property: "og:description", content: "Explore property-backed investment opportunities with Legold Assets." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/investment-opportunities" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/investment-opportunities" }],
   }),
 });
 

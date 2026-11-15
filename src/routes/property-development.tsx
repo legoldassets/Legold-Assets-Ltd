@@ -17,10 +17,8 @@ export const Route = createFileRoute("/property-development")({
       { property: "og:title", content: "Property Development | Legold Assets" },
       { property: "og:description", content: "Professional project coordination and property development services from Legold Assets." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/property-development" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/property-development" }],
   }),
 });
 

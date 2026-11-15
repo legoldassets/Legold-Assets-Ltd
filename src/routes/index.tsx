@@ -19,10 +19,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Legold Assets | Real Estate in Edo State, Nigeria" },
       { property: "og:description", content: "Explore land, property-backed investment opportunities and development services with Legold Assets in Edo State, Nigeria." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
   }),
 });
 
