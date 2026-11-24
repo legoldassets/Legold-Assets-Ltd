@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { whatsappLink } from "@/lib/legold-content";
+import logoAsset from "@/assets/legold-logo.jpg.asset.json";
 
 const navigation = [
   { label: "Home", to: "/" as const },
@@ -17,8 +18,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-header-inner">
         <Link to="/" className="wordmark" aria-label="Legold Assets home">
-          <span className="wordmark-symbol" aria-hidden="true">L</span>
-          <span className="wordmark-text">LEGOLD<span>ASSETS</span></span>
+          <img className="wordmark-image" src={logoAsset.url} alt="Legold Assets logo" width={234} height={202} />
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigation.map((item) => (

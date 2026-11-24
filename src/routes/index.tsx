@@ -35,14 +35,13 @@ function HomePage() {
           <div className="container home-hero-content">
             <span className="hero-kicker"><span /> Real estate, thoughtfully delivered</span>
             <h1>Land. Investment.<br /><span>Lasting value.</span></h1>
-            <p>Thoughtful real estate opportunities and development solutions in Edo State, Nigeria.</p>
+            <p>Thoughtful real estate opportunities and development solutions for clients across Nigeria.</p>
             <div className="hero-actions">
               <Button asChild size="lg" className="button-yellow"><a href="#estates">Explore our properties <ArrowUpRight aria-hidden="true" /></a></Button>
               <Button asChild size="lg" variant="outline" className="button-hero-outline"><Link to="/investment-opportunities">Investment opportunities <ArrowUpRight aria-hidden="true" /></Link></Button>
             </div>
             <a className="hero-scroll" href="#achievements"><span>Discover Legold</span><ArrowDown aria-hidden="true" /></a>
           </div>
-          <span className="hero-image-note">Illustrative imagery · Not a Legold Assets property</span>
         </section>
 
         <section className="achievement-section" id="achievements" aria-label="Legold Assets achievements">
