@@ -633,3 +633,58 @@ button, .nav-link, .eyebrow, .hero-kicker, .hero-scroll, .work-number,
 .achievement-card strong span, .investor-proof strong span, .proof-lead strong span { color: var(--brand-orange); }
 .proof-copy .eyebrow { color: var(--brand-orange); }
 .estate-index, .package-label, .caution-mark { background: var(--brand-orange); }
+
+/* Improved heading and achievement readability */
+.home-hero h1 { font-size: 82px; }
+.inner-hero h1 { font-size: 70px; }
+.section-heading h2, .about-copy h2, .development-intro h2, .faq-grid h2 { font-size: 50px; }
+.investment-copy h2 { font-size: 46px; }
+.development-preview-copy h2, .security-intro h2 { font-size: 44px; }
+.testimonial-grid h2, .development-benefits-grid h2 { font-size: 42px; }
+.investment-cta-content h2, .consultation-grid h2 { font-size: 36px; }
+.footer-contact-grid h2 { font-size: 32px; }
+.proof-copy h2 { font-size: 24px; }
+.trust-item h3 { font-size: 17px; }
+.work-card h3 { font-size: 22px; }
+.estate-card h3 { font-size: 20px; }
+.package-card h3 { font-size: 24px; }
+.process-grid h3, .development-process-grid h3 { font-size: 16px; }
+.faq-item summary { font-size: 14px; }
+.development-service-card h3 { font-size: 21px; }
+
+.achievement-card { min-height: 170px; }
+.achievement-icon svg { width: 30px; height: 30px; }
+.achievement-card strong { font-size: 38px; }
+.achievement-card p { font-size: 14px; }
+
+/* Orange icons use deep orange on pale surfaces and primary orange on navy */
+.achievement-icon, .work-icon, .estate-location svg, .package-security svg,
+.security-checks svg, .process-grid article > svg, .service-card-top svg,
+.development-service-card > a svg, .development-process-grid .process-arrow,
+.mobile-nav-link svg, .button-outline-blue svg, .text-link svg,
+.estate-enquire svg, .package-action svg {
+  color: var(--brand-orange-deep);
+}
+.achievement-featured .achievement-icon, .trust-icon, .protection-band svg,
+.hero-scroll svg, .proof-note svg, .benefits-list svg, .footer-bottom svg {
+  color: var(--brand-orange);
+}
+.trust-icon { color: var(--brand-orange); }
+
+@media (max-width: 700px) {
+  .home-hero h1 { font-size: 52px; }
+  .inner-hero h1 { font-size: 46px; }
+  .section-heading h2, .about-copy h2, .development-intro h2, .faq-grid h2 { font-size: 36px; }
+  .investment-copy h2, .security-intro h2 { font-size: 38px; }
+  .development-preview-copy h2, .testimonial-grid h2, .development-benefits-grid h2 { font-size: 36px; }
+  .investment-cta-content h2, .consultation-grid h2 { font-size: 32px; }
+  .footer-contact-grid h2 { font-size: 29px; }
+  .achievement-card { min-height: 112px; }
+  .achievement-card strong { font-size: 32px; }
+  .achievement-card p { font-size: 14px; }
+}
+
+@media (max-width: 370px) {
+  .home-hero h1 { font-size: 46px; }
+  .inner-hero h1 { font-size: 42px; }
+}
