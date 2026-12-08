@@ -2,7 +2,7 @@ import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { contactDetails, whatsappLink } from "@/lib/legold-content";
-import logoAsset from "@/assets/legold-logo-white.png.asset.json";
+import logoUrl from "@/assets/legold-logo-white.png";
 
 export function ContactFooter() {
   return (
@@ -25,7 +25,7 @@ export function ContactFooter() {
         <div className="container footer-grid">
           <div className="footer-brand">
             <Link to="/" className="wordmark wordmark-footer" aria-label="Legold Assets home">
-              <img className="wordmark-image" src={logoAsset.url} alt="Legold Assets logo" width={1280} height={1086} />
+              <img className="wordmark-image" src={logoUrl} alt="Legold Assets logo" width={1280} height={1086} />
             </Link>
             <p>Real estate opportunities and development solutions in Edo State, Nigeria.</p>
             <span className="image-disclaimer">Illustrative imagery. Not photographs of Legold Assets properties.</span>

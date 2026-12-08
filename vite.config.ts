@@ -14,5 +14,13 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // All public pages are identical for every visitor, so they are prerendered to static HTML.
+    // This is what lets the GitHub workflow ship plain files to Hostinger (no server needed).
+    pages: [
+      { path: "/" },
+      { path: "/investment-opportunities" },
+      { path: "/property-development" },
+    ],
+    prerender: { enabled: true, autoStaticPathsDiscovery: false },
   },
 });
