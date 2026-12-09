@@ -40,3 +40,4 @@ use the editor.
 - Keep `.npmrc` (`legacy-peer-deps=true`) and commit no lockfile. Why: npm 10 crashes on the `overrides` entry without that setting ("reading 'edgesOut'").
 - `.github/workflows/deploy-hostinger.yml` publishes `dist` to the `hostinger` branch.
 - Keep `trailingSlash: "preserve"` in src/router.tsx. Why: `/page/` and `/page` must both open without a redirect loop.
+- `server/index.mjs` is a dependency-free Node static server for `dist` (index.html fallback), copied by the build to `dist/server/index.mjs`; keep it built-in-modules only and never add app logic to it. Why: Hostinger's Node.js app hosting needs an entry file, while the site itself stays static.
