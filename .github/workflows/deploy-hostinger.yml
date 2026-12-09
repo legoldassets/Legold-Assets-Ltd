@@ -31,17 +31,14 @@ jobs:
       - name: Build static site
         run: npm run build
 
-      - name: Check every page was produced
+      - name: Check the site was produced
         run: |
           test -f dist/index.html
-          test -f dist/client/index.html
-          test -f dist/client/investment-opportunities/index.html
-          test -f dist/client/property-development/index.html
+          test -f dist/.htaccess
 
       - name: Publish to the hostinger branch
         run: |
-          cd dist/client
-          rm -f _headers
+          cd dist
           git init -q -b hostinger
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

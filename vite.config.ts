@@ -7,6 +7,8 @@
 // the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+// This config runs the Lovable editor preview only. The site that goes to Hostinger is built by
+// vite.static.config.ts (`npm run build`), a client-only build with no prerendering.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
@@ -14,13 +16,5 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    // All public pages are identical for every visitor, so they are prerendered to static HTML.
-    // This is what lets the GitHub workflow ship plain files to Hostinger (no server needed).
-    pages: [
-      { path: "/" },
-      { path: "/investment-opportunities" },
-      { path: "/property-development" },
-    ],
-    prerender: { enabled: true, autoStaticPathsDiscovery: false },
   },
 });

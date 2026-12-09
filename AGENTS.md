@@ -33,7 +33,10 @@ use the editor.
 - Keep Legold's public pages as separate TanStack Start file routes with shared content components so navigation, pricing and service information remain consistent.
 
 ## Hosting
-- All public pages are prerendered (`pages` in vite.config.ts) and `.github/workflows/deploy-hostinger.yml` publishes `dist/client` to the `hostinger` branch for Hostinger's Git deployment; add every new page to `pages` and to the workflow's file check. Why: Hostinger serves plain files, so a page that is not prerendered 404s there.
+- `npm run build` runs `vite.static.config.ts`: a client-only single-page build into `dist` (index.html at its top) from `static/index.html` and `src/spa-entry.tsx`; `vite.config.ts` is only for the Lovable editor preview. Never add prerendering or SPA-shell prerendering to the build. Why: Hostinger's build cannot reach a local server (ECONNREFUSED), and both need one.
+- `public/.htaccess` sends every unknown address to `/index.html`; keep that fallback. Why: page routes exist only in the browser on Hostinger.
+- `src/routeTree.gen.ts` stays committed and the static build has no router plugin. Why: the editor's dev server regenerates it; the static build only reads it.
 - Do not add server functions, server routes or Lovable CDN asset pointers (`*.asset.json`); keep images as files in `src/assets`. Why: `/__l5e/...` URLs and server code only work on Lovable hosting.
-- The project installs and builds with npm on Hostinger: keep `.npmrc` (`legacy-peer-deps=true`), commit no lockfile, and keep the `postbuild` script that copies `dist/client` to the top of `dist`. Why: npm 10 crashes on the `overrides` entry without that setting ("reading 'edgesOut'"), and Hostinger publishes the `dist` folder.
-- Keep `trailingSlash: "preserve"` in src/router.tsx. Why: file hosts serve `/page/`, and redirecting it back loops.
+- Keep `.npmrc` (`legacy-peer-deps=true`) and commit no lockfile. Why: npm 10 crashes on the `overrides` entry without that setting ("reading 'edgesOut'").
+- `.github/workflows/deploy-hostinger.yml` publishes `dist` to the `hostinger` branch.
+- Keep `trailingSlash: "preserve"` in src/router.tsx. Why: `/page/` and `/page` must both open without a redirect loop.
