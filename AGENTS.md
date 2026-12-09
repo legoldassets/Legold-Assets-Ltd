@@ -33,7 +33,7 @@ use the editor.
 - Keep Legold's public pages as separate TanStack Start file routes with shared content components so navigation, pricing and service information remain consistent.
 
 ## Hosting
-- `npm run build` runs `vite.static.config.ts`: a client-only single-page build into `dist` (index.html at its top) from `static/index.html` and `src/spa-entry.tsx`; `vite.config.ts` is only for the Lovable editor preview. Never add prerendering or SPA-shell prerendering to the build. Why: Hostinger's build cannot reach a local server (ECONNREFUSED), and both need one.
+- `npm run build` runs `vite.static.config.ts`: a client-only single-page build into `dist` from `static/index.html` and `src/spa-entry.tsx`, with `static/` as the Vite root so `dist/index.html` is emitted directly and never moved after the build; `vite.config.ts` is only for the Lovable editor preview. Never add prerendering or SPA-shell prerendering to the build. Why: Hostinger's build cannot reach a local server (ECONNREFUSED), and both need one.
 - `public/.htaccess` sends every unknown address to `/index.html`; keep that fallback. Why: page routes exist only in the browser on Hostinger.
 - `src/routeTree.gen.ts` stays committed and the static build has no router plugin. Why: the editor's dev server regenerates it; the static build only reads it.
 - Do not add server functions, server routes or Lovable CDN asset pointers (`*.asset.json`); keep images as files in `src/assets`. Why: `/__l5e/...` URLs and server code only work on Lovable hosting.
