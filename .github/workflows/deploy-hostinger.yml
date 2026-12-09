@@ -21,16 +21,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: npm install --no-audit --no-fund
 
       - name: Build static site
-        run: bun run build
+        run: npm run build
 
       - name: Check every page was produced
         run: |
+          test -f dist/index.html
           test -f dist/client/index.html
           test -f dist/client/investment-opportunities/index.html
           test -f dist/client/property-development/index.html

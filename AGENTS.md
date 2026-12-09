@@ -35,4 +35,5 @@ use the editor.
 ## Hosting
 - All public pages are prerendered (`pages` in vite.config.ts) and `.github/workflows/deploy-hostinger.yml` publishes `dist/client` to the `hostinger` branch for Hostinger's Git deployment; add every new page to `pages` and to the workflow's file check. Why: Hostinger serves plain files, so a page that is not prerendered 404s there.
 - Do not add server functions, server routes or Lovable CDN asset pointers (`*.asset.json`); keep images as files in `src/assets`. Why: `/__l5e/...` URLs and server code only work on Lovable hosting.
+- The project installs and builds with npm on Hostinger: keep `.npmrc` (`legacy-peer-deps=true`), commit no lockfile, and keep the `postbuild` script that copies `dist/client` to the top of `dist`. Why: npm 10 crashes on the `overrides` entry without that setting ("reading 'edgesOut'"), and Hostinger publishes the `dist` folder.
 - Keep `trailingSlash: "preserve"` in src/router.tsx. Why: file hosts serve `/page/`, and redirecting it back loops.
