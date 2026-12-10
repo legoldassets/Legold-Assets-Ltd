@@ -32,6 +32,9 @@ use the editor.
 ## Application architecture
 - Keep Legold's public pages as separate TanStack Start file routes with shared content components so navigation, pricing and service information remain consistent.
 
+## Motion
+- Animations are CSS in `src/styles.css` plus `ScrollReveal` (`src/components/legold/scroll-reveal.tsx`), rendered once at the end of each page, never in `__root.tsx`, and with no animation library. Why: the root effect runs before the page hydrates in the editor preview (hydration mismatch), and the Hostinger bundle must stay small.
+
 ## Hosting
 - `npm run build` runs `vite.static.config.ts`: a client-only single-page build into `dist` from `static/index.html` and `src/spa-entry.tsx`, with `static/` as the Vite root so `dist/index.html` is emitted directly and never moved after the build; `vite.config.ts` is only for the Lovable editor preview. Never add prerendering or SPA-shell prerendering to the build. Why: Hostinger's build cannot reach a local server (ECONNREFUSED), and both need one.
 - `public/.htaccess` sends every unknown address to `/index.html`; keep that fallback. Why: page routes exist only in the browser on Hostinger.
