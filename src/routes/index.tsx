@@ -5,6 +5,7 @@ import developmentImage from "@/assets/legold-development.jpg";
 import { ContactFooter } from "@/components/legold/contact-footer";
 import { EstateCards } from "@/components/legold/estate-cards";
 import { PackageCards } from "@/components/legold/package-cards";
+import { ScrollReveal } from "@/components/legold/scroll-reveal";
 import { SectionHeading } from "@/components/legold/section-heading";
 import { SiteHeader } from "@/components/legold/site-header";
 import { Button } from "@/components/ui/button";
@@ -124,6 +125,7 @@ function HomePage() {
         </section>
       </main>
       <ContactFooter />
+      <ScrollReveal />
     </>
   );
 }

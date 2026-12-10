@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import heroImage from "@/assets/legold-estate-land.jpg";
 import { ContactFooter } from "@/components/legold/contact-footer";
 import { PackageCards } from "@/components/legold/package-cards";
+import { ScrollReveal } from "@/components/legold/scroll-reveal";
 import { SectionHeading } from "@/components/legold/section-heading";
 import { SiteHeader } from "@/components/legold/site-header";
 import { Button } from "@/components/ui/button";
@@ -109,6 +110,7 @@ function InvestmentPage() {
         <p className="container page-risk-disclaimer">Investment involves risk, including possible loss or delay. ROI ranges and payment history are supplied information, not guarantees or regulatory approvals. No annual return basis is stated. Confirm all terms and conditions in a signed written agreement and seek independent advice before investing.</p>
       </main>
       <ContactFooter />
+      <ScrollReveal />
     </>
   );
 }

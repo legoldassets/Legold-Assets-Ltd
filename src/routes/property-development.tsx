@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import developmentImage from "@/assets/legold-development.jpg";
 import homesImage from "@/assets/legold-estate-homes.jpg";
 import { ContactFooter } from "@/components/legold/contact-footer";
+import { ScrollReveal } from "@/components/legold/scroll-reveal";
 import { SectionHeading } from "@/components/legold/section-heading";
 import { SiteHeader } from "@/components/legold/site-header";
 import { Button } from "@/components/ui/button";
@@ -86,6 +87,7 @@ function DevelopmentPage() {
         <section className="consultation-section"><div className="container consultation-grid"><div><span className="eyebrow eyebrow-light">Request a development consultation</span><h2>Let’s talk about your project.</h2><p>Share your brief and the kind of support you need. Legold Assets can help you explore the next steps.</p></div><Button asChild size="lg" className="button-yellow"><a href={enquiry} target="_blank" rel="noreferrer">Request a development consultation <ArrowUpRight aria-hidden="true" /></a></Button></div></section>
       </main>
       <ContactFooter />
+      <ScrollReveal />
     </>
   );
 }

@@ -688,3 +688,85 @@ button, .nav-link, .eyebrow, .hero-kicker, .hero-scroll, .work-number,
   .home-hero h1 { font-size: 46px; }
   .inner-hero h1 { font-size: 42px; }
 }
+
+/* ---------- Motion: hero entrance, scroll reveal and hover feedback ----------
+   Everything here is opt-in for visitors who have not asked for reduced motion.
+   Scroll reveal states are set by src/components/legold/scroll-reveal.tsx. */
+:root {
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-lift: 0 16px 36px oklch(0.2 0.035 260 / 10%);
+  --shadow-button: 0 10px 22px oklch(0.2 0.035 260 / 16%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes legold-rise {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes legold-hero-settle {
+    from { transform: scale(1.06); }
+    to { transform: scale(1); }
+  }
+
+  /* Hero entrance */
+  .home-hero, .inner-hero { overflow: clip; }
+  .home-hero-image, .inner-hero > img { animation: legold-hero-settle 1.8s var(--ease-out-soft) both; }
+  .home-hero-content > *, .inner-hero-content > * { animation: legold-rise 0.75s var(--ease-out-soft) both; }
+  .home-hero-content > :nth-child(1), .inner-hero-content > :nth-child(1) { animation-delay: 0.1s; }
+  .home-hero-content > :nth-child(2), .inner-hero-content > :nth-child(2) { animation-delay: 0.2s; }
+  .home-hero-content > :nth-child(3), .inner-hero-content > :nth-child(3) { animation-delay: 0.3s; }
+  .home-hero-content > :nth-child(4), .inner-hero-content > :nth-child(4) { animation-delay: 0.4s; }
+  .home-hero-content > :nth-child(n + 5), .inner-hero-content > :nth-child(n + 5) { animation-delay: 0.5s; }
+
+  /* Scroll reveal */
+  [data-reveal="pending"] { opacity: 0; transform: translateY(20px); }
+  [data-reveal="in"] {
+    transition: opacity 0.65s ease, transform 0.65s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  /* Buttons */
+  .button-primary, .button-yellow, .button-outline-blue, .button-hero-outline, .estate-enquire, .package-action {
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out-soft), box-shadow 0.2s ease;
+  }
+  .button-primary svg, .button-yellow svg, .button-outline-blue svg, .button-hero-outline svg, .estate-enquire svg, .package-action svg, .text-link svg, .hero-scroll svg {
+    transition: transform 0.2s var(--ease-out-soft);
+  }
+
+  /* Cards */
+  .work-card, .package-card, .achievement-card, .portfolio-figure {
+    transition: transform 0.25s var(--ease-out-soft), box-shadow 0.25s ease;
+  }
+  .development-service-card, .development-process-grid article, .process-grid article { transition: background-color 0.25s ease; }
+  .portfolio-figure { overflow: hidden; }
+  .portfolio-figure img { transition: transform 0.5s var(--ease-out-soft); }
+  .trust-icon, .work-icon, .achievement-icon { transition: transform 0.25s var(--ease-out-soft); }
+  .faq-item summary { transition: color 0.2s ease; }
+  .faq-item summary span { transition: transform 0.2s var(--ease-out-soft); }
+
+  @media (hover: hover) {
+    .button-primary:hover, .button-yellow:hover, .button-outline-blue:hover, .button-hero-outline:hover, .estate-enquire:hover, .package-action:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-button);
+    }
+    .button-primary:active, .button-yellow:active, .button-outline-blue:active, .button-hero-outline:active, .estate-enquire:active, .package-action:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+    .button-primary:hover svg, .button-yellow:hover svg, .button-outline-blue:hover svg, .button-hero-outline:hover svg, .estate-enquire:hover svg, .package-action:hover svg, .text-link:hover svg {
+      transform: translate(2px, -2px);
+    }
+    .hero-scroll:hover svg { transform: translateY(3px); }
+
+    .work-card:hover, .package-card:hover, .achievement-card:hover, .portfolio-figure:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lift);
+    }
+    .portfolio-figure:hover img { transform: scale(1.03); }
+    .development-service-card:hover, .development-process-grid article:hover, .process-grid article:hover {
+      background-color: color-mix(in oklab, var(--brand-blue) 4%, transparent);
+    }
+    .trust-item:hover .trust-icon, .work-card:hover .work-icon, .achievement-card:hover .achievement-icon { transform: translateY(-2px) scale(1.05); }
+    .faq-item summary:hover { color: var(--brand-blue); }
+  }
+}
