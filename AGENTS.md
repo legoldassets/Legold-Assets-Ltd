@@ -44,4 +44,4 @@ use the editor.
 - `.github/workflows/deploy-hostinger.yml` publishes `dist` to the `hostinger` branch.
 - Keep `trailingSlash: "preserve"` in src/router.tsx. Why: `/page/` and `/page` must both open without a redirect loop.
 - `server/index.mjs` is a dependency-free Node static server for `dist` (index.html fallback), copied by the build to `dist/server/index.mjs`; keep it built-in-modules only and never add app logic to it. Why: Hostinger's Node.js app hosting needs an entry file, while the site itself stays static.
-- The sitemap is the hand-kept static file `public/sitemap.xml` (no `<lastmod>`); add or remove a `<url>` there whenever a public page route is added, renamed or removed. Why: a sitemap server route cannot run on Hostinger's static hosting.
+- The sitemap is the hand-kept static file `public/sitemap.xml` (no `<lastmod>`), styled for people by `public/sitemap.css` (CSS, not XSLT: Chrome no longer runs XSLT); add or remove a `<url>` there whenever a public page route is added, renamed or removed. Why: a sitemap server route cannot run on Hostinger's static hosting.
