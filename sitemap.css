@@ -1,0 +1,71 @@
+/* How sitemap.xml looks when a person opens it in a browser. Search engines ignore this file. */
+urlset {
+  display: block;
+  counter-reset: page;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0 20px 56px;
+  background: #f6f7fb;
+  color: #1d2540;
+  font-family: "Acumin Pro", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+urlset::before {
+  content: "Legold Assets \2014  Sitemap";
+  display: block;
+  margin: 0 -20px 14px;
+  padding: 44px max(20px, calc((100% + 40px - 860px) / 2)) 40px;
+  background: #283a84;
+  border-bottom: 4px solid #f7941d;
+  color: #fff;
+  font-family: "Gilliams Regular", Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  line-height: 1.15;
+}
+urlset::after {
+  content: "These are the pages on this website. Search engines read this file to find them.";
+  display: block;
+  max-width: 860px;
+  margin: 20px auto 0;
+  color: #55607f;
+  font-size: 14px;
+}
+url {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid #e1e5f0;
+  border-top-width: 0;
+  counter-increment: page;
+}
+url:first-child {
+  margin-top: 36px;
+  border-top-width: 1px;
+  border-radius: 10px 10px 0 0;
+}
+url:last-child {
+  border-radius: 0 0 10px 10px;
+}
+url::before {
+  content: counter(page, decimal-leading-zero);
+  flex: none;
+  width: 30px;
+  color: #c47615;
+  font-size: 13px;
+  font-weight: 600;
+}
+loc {
+  display: block;
+  color: #283a84;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  urlset::before { padding-top: 32px; padding-bottom: 28px; font-size: 28px; }
+  url { padding: 15px 16px; gap: 10px; }
+}
